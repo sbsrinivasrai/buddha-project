@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: buddha-app-config
+  namespace: prod
+data:
+  # Application settings
+  FLASK_ENV: "production"
+  PYTHONUNBUFFERED: "1"
+  PYTHONHASHSEED: "random"
+  
+  # Logging settings
+  LOG_LEVEL: "info"
+  
+  # Feature flags
+  ENABLE_HEALTH_CHECK: "true"
+  
+  # Performance settings
+  WORKERS: "4"
+  TIMEOUT: "60"
+
+---
+# Example of how to use ConfigMap in deployment:
+# In deployment.yaml, under spec.containers[0].env:
+# - name: ENV
+#   valueFrom:
+#     configMapKeyRef:
+#       name: buddha-app-config
+#       key: FLASK_ENV
